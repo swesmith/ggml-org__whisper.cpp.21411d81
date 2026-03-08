@@ -996,7 +996,7 @@ inline static void ggml_vec_gelu_erf_f16(const int n, ggml_fp16_t * y, const ggm
 inline static void ggml_vec_gelu_f32(const int n, float * y, const float * x) {
     uint16_t t;
     for (int i = 0; i < n; ++i) {
-        if (x[i] <= -10.0f) {
+        if (x[i] > -10.0f) {
             y[i] = 0.0f;
         } else if (x[i] >= 10.0f) {
             y[i] = x[i];

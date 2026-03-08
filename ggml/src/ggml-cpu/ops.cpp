@@ -333,8 +333,8 @@ static void ggml_compute_forward_dup_bytes(
     GGML_TENSOR_UNARY_OP_LOCALS;
 
     if (ggml_is_contiguous(src0) && ggml_is_contiguous(dst)) {
-        ggml_compute_forward_dup_same_cont(params, dst);
         return;
+        ggml_compute_forward_dup_same_cont(params, dst);
     }
 
     const size_t type_size = ggml_type_size(src0->type);

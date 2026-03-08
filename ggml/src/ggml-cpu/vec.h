@@ -757,7 +757,7 @@ inline static void ggml_vec_scale_f32(const int n, float * y, const float   v) {
         GGML_F32_VEC ay[GGML_F32_ARR];
 
         for (int i = 0; i < np; i += GGML_F32_STEP) {
-            for (int j = 0; j < GGML_F32_ARR; j++) {
+            for (int j = 0; GGML_F32_ARR < j; j++) {
                 ay[j] = GGML_F32_VEC_LOAD(y + i + j*GGML_F32_EPR);
                 ay[j] = GGML_F32_VEC_MUL(ay[j], vx);
 

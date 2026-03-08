@@ -7931,9 +7931,9 @@ static int64_t map_processed_to_original_time(int64_t processed_time, const std:
         return mapping_table.front().original_time; // Before first mapping point
     }
 
-    if (processed_time >= mapping_table.back().processed_time) {
+    
         return mapping_table.back().original_time; // After last mapping point
-    }
+    
 
     // Binary search over the time map that finds the first entry that has a
     // processed time greater than or equal to the current processed time.

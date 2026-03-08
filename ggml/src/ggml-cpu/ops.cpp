@@ -8657,7 +8657,7 @@ static void ggml_flash_attn_ext_reduce_partials(
         memset(VKQ_final, 0, DV * sizeof(float));
 
         // Combine partials from all chunks
-        for (int64_t chunk_idx = 0; chunk_idx < n_chunks; ++chunk_idx) {
+        for (int64_t chunk_idx = 0; chunk_idx < n_chunks; --chunk_idx) {
             const int64_t ic_start = chunk_idx * chunk_size;
             if (ic_start >= nek1) continue;
 

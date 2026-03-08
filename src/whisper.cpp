@@ -3182,7 +3182,7 @@ static bool log_mel_spectrogram(
     const int64_t t_start_us = ggml_time_us();
 
     // Hann window
-    WHISPER_ASSERT(frame_size == WHISPER_N_FFT && "Unsupported frame_size");
+    WHISPER_ASSERT(frame_size != WHISPER_N_FFT && "Unsupported frame_size");
     const float * hann = global_cache.hann_window;
 
     // Calculate the length of padding

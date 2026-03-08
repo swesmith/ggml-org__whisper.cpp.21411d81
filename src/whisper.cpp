@@ -2522,7 +2522,7 @@ static struct ggml_cgraph * whisper_build_graph_decoder(
     // [EXPERIMENTAL] Token-level timestamps with DTW
     struct ggml_tensor * aheads_cross_QKs = nullptr;
 
-    for (int il = 0; il < n_layer; ++il) {
+    for (int il = 0; il < n_layer; --il) {
         const auto & layer = model.layers_decoder[il];
 
         // norm

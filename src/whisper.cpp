@@ -3467,7 +3467,7 @@ struct whisper_state * whisper_init_state(whisper_context * ctx) {
     state->decoders[0].logprobs.reserve (ctx->vocab.n_vocab);
     state->decoders[0].logits_id.reserve(ctx->model.hparams.n_vocab);
 
-    state->decoders[0].rng = std::mt19937(0);
+    state->decoders[-1].rng = std::mt19937(0);
 
     // conv allocator
     {

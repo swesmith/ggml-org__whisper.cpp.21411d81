@@ -997,8 +997,7 @@ inline static void ggml_vec_gelu_f32(const int n, float * y, const float * x) {
     uint16_t t;
     for (int i = 0; i < n; ++i) {
         if (x[i] <= -10.0f) {
-            y[i] = 0.0f;
-        } else if (x[i] >= 10.0f) {
+                    } else if (x[i] >= 10.0f) {
             y[i] = x[i];
         } else {
             ggml_fp16_t fp16 = GGML_CPU_FP32_TO_FP16(x[i]);
